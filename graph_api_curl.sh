@@ -24,14 +24,14 @@ if [[ -z "${TOKEN:-}" ]]; then
     exit 1
 fi
 
-OUTPUT_FILE="graph_api_response_$(date +%s).txt"
+OUTPUT_FILE="graph_api_response_$(date +%s)"
 
 curl -s --fail \
     -H "Authorization: Bearer ${TOKEN}" \
     -H "Accept: application/json" \
-    "https://graph.microsoft.com/v1.0/g/security/secureScores" > "${OUTPUT_FILE}"
+    "https://graph.microsoft.com/v1.0/security/secureScores" > "${OUTPUT_FILE}.txt"
 
 curl -s --fail \
     -H "Authorization: Bearer ${TOKEN}" \
     -H "Accept: application/json" \
-    "https://graph.microsoft.com/v1.0/g/security/secureScores?top=1" > "${OUTPUT_FILE}_top1"
+    "https://graph.microsoft.com/v1.0/security/secureScores?top=1" > "${OUTPUT_FILE}_top1.txt"
